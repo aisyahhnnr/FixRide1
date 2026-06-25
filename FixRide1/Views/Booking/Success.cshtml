@@ -1,0 +1,78 @@
+﻿@model FixRide.Models.Booking
+
+<div id="statusArea">
+
+    @if (Model.Status == "Menunggu Konfirmasi")
+    {
+        <div class="alert alert-warning">
+            <h2>⏳ Booking Berhasil</h2>
+            <p>Booking servis Anda berhasil dikirim.</p>
+            <p><strong>Status:</strong> Menunggu Konfirmasi Admin</p>
+        </div>
+    }
+    else if (Model.Status == "Dikonfirmasi")
+    {
+        <div class="alert alert-success">
+            <h2>✅ Booking Anda telah dikonfirmasi</h2>
+            <h3>Nomor Antrean Anda</h3>
+            <h1 class="display-2 text-primary">@Model.NomorAntrean</h1>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <h2>❌ Booking Ditolak</h2>
+        </div>
+    }
+
+</div>
+
+<script>
+
+    setInterval(function () {
+
+        fetch('/Booking/GetStatus?id=@Model.Id')
+        .then(res => res.json())
+        .then(data => {
+
+            if (!data.success) return;
+
+            if (data.status == "Dikonfirmasi") {
+
+                document.getElementById("statusArea").innerHTML = `
+                <div class="alert alert-success">
+                    <h2>✅ Booking Anda telah dikonfirmasi</h2>
+
+                    <h3>Nomor Antrean Anda</h3>
+
+                    <h1 class="display-2 text-primary">
+                        ${data.nomorAntrean}
+                    </h1>
+
+                    <hr>
+
+                    <p>Silakan datang sesuai tanggal booking.</p>
+
+                    <p>
+                        Apabila nomor antrean Anda sudah mendekati giliran,
+                        kami akan menghubungi Anda kembali melalui WhatsApp.
+                    </p>
+
+                </div>`;
+            }
+
+            if (data.status == "Dibatalkan") {
+
+                document.getElementById("statusArea").innerHTML = `
+                <div class="alert alert-danger">
+                    <h2>❌ Booking Ditolak</h2>
+
+                    <p>Silakan melakukan booking kembali.</p>
+                </div>`;
+            }
+
+        });
+
+    }, 3000);
+
+</script>

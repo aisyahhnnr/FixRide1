@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>@ViewData["Title"] - FixRide</title>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Poppins',sans-serif}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:linear-gradient(135deg,#0f172a,#1e3a8a)}
+main{flex:1;display:flex;justify-content:center;align-items:center;padding:40px 20px}
+.footer{display:flex;justify-content:center;padding:0 20px 30px}
+.footer-card{width:100%;max-width:760px;background:#111827;border-radius:18px;color:#fff;padding:20px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.footer-menu{display:flex;justify-content:center;gap:35px;margin-bottom:12px}
+.footer-menu a{color:#fff;text-decoration:none;font-weight:600}
+.footer-menu a:hover{color:#60a5fa}
+.footer-card hr{opacity:.2}
+</style>
+</head>
+<body>
+<main>
+@RenderBody()
+</main>
+
+<footer class="footer">
+<div class="footer-card">
+<div class="footer-menu">
+<a href="/">Home</a>
+<a href="/Home/Privacy">Privacy</a>
+</div>
+<hr />
+<p>© @DateTime.Now.Year - FixRide Booking Servis Motor</p>
+</div>
+</footer>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required:false)
+</body>
+</html>
